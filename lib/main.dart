@@ -1,64 +1,53 @@
 import 'package:flutter/material.dart';
-import 'package:myapp/model/receipe.dart';
-
+import 'package:myapp/model/uniqlo.dart';
+ 
+ 
 void main() {
-  runApp(const ReceipeApp());
+  runApp(const uniqloApp());
 }
  
-class ReceipeApp extends StatelessWidget {
-  const ReceipeApp({super.key});
- 
-  // This widget is the root of your application.
+class uniqloApp extends StatelessWidget {
+  const uniqloApp({super.key});
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
-      theme: ThemeData(
-        appBarTheme: const AppBarTheme(
-          centerTitle: true,
-          backgroundColor: Colors.white,
-        ),
-      ),
-      home: const MyHomePage(title: 'Recipe Calculater'),
+      theme: ThemeData(appBarTheme: const AppBarTheme(
+        centerTitle: true)),
+      home: const MyHomePage(title: 'uniqlo Shop'),
     );
   }
 }
- 
 class MyHomePage extends StatefulWidget {
   const MyHomePage({super.key, required this.title});
- 
   final String title;
- 
   @override
   State<MyHomePage> createState() => _MyHomePageState();
 }
- 
-class _MyHomePageState extends State<MyHomePage>
-{
+class _MyHomePageState extends State<MyHomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(widget.title)),
-      body: SafeArea(
-          child: ListView.builder(
-            itemBuilder: (BuildContext context, int index) {
-              return buildRecipeCard(Receipe.samples[index]);  //Reuseฟังก์ชั่น
-            },
-            itemCount: Receipe.samples.length,
-            ),
+      appBar: AppBar(
+        backgroundColor: Colors.red,
+        title: Text(widget.title),
       ),
+      body: SafeArea(child: Container(
+        child: ListView.builder(
+          itemCount: Uniqlo.samples.length, itemBuilder: (BuildContext context, int index) {
+            return builduniqloCard(Uniqlo.samples[index]);
+           },
+        ),
+      )),
     );
   }
- 
-  Widget buildRecipeCard(Receipe recipe) {   //ฟังก์ชั่นดีไซต์
+  Widget builduniqloCard(uniqlo) {
     return Card(
       child: Column(
         children: <Widget>[
-          Image(image: AssetImage(recipe.imageUrl)),
-          Text(recipe.imgLabel),
+          Image(image: AssetImage(uniqlo.imageUrl)),
+          Text(uniqlo.imgLabel),
         ],
       ),
     );
   }
- 
 }
